@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Практический курс по TSConfig для React, Vite и монорепозиториев.">
+  <title>TSConfig — практический курс</title>
+  <link rel="stylesheet" href="./assets/course.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="lesson-meta" aria-label="О курсе">
+      <a class="wordmark" href="./index.html">TS / CONFIG</a>
+      <dl>
+        <div><dt>Формат</dt><dd>Короткая практика</dd></div>
+        <div><dt>Контекст</dt><dd>React + Vite</dd></div>
+        <div><dt>Цель</dt><dd>Единый конфиг монорепы</dd></div>
+      </dl>
+      <nav class="side-nav" aria-label="Материалы курса">
+        <a href="./lessons/0001-effective-tsconfig.html">Первый урок</a>
+        <a href="./reference/effective-config.html">Шпаргалка</a>
+      </nav>
+    </aside>
+
+    <main class="lesson-content">
+      <header class="lesson-header">
+        <p class="tag">Учебное пространство</p>
+        <h1>TSConfig без догадок</h1>
+        <p class="lede">Учимся видеть не отдельные JSON-файлы, а фактическую программу TypeScript: унаследованные правила, проверяемые файлы и границу между <code>tsc</code> и Vite.</p>
+      </header>
+
+      <section class="lesson-section">
+        <h2>Твой маршрут</h2>
+        <p>Каждый урок даёт один навык, который пригодится при унификации админок. Сначала диагностика, затем строгость, модули, алиасы и монорепозиторий.</p>
+        <a class="lesson-link" href="./lessons/0001-effective-tsconfig.html">
+          <span><strong>Урок 001. Что TypeScript видит на самом деле</strong><br>Итоговый конфиг после <code>extends</code>, <code>--showConfig</code> и <code>--explainFiles</code>.</span>
+          <span class="lesson-time">7–10 минут →</span>
+        </a>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Под рукой</h2>
+        <p><a href="./reference/effective-config.html">Шпаргалка по диагностике TSConfig</a> — команды и правила наследования в сжатом виде.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

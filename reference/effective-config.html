@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Шпаргалка по итоговому TSConfig, extends, showConfig и explainFiles.">
+  <title>Шпаргалка — диагностика TSConfig</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="lesson-meta" aria-label="О шпаргалке">
+      <a class="wordmark" href="../index.html">TS / CONFIG</a>
+      <dl>
+        <div><dt>Тип</dt><dd>Быстрый справочник</dd></div>
+        <div><dt>Тема</dt><dd>Итоговый конфиг</dd></div>
+        <div><dt>Урок</dt><dd>001</dd></div>
+      </dl>
+      <nav class="side-nav" aria-label="Навигация по курсу">
+        <a href="../lessons/0001-effective-tsconfig.html">Вернуться к уроку</a>
+        <a href="../index.html">Маршрут курса</a>
+      </nav>
+    </aside>
+
+    <main class="lesson-content">
+      <header class="lesson-header">
+        <p class="tag">Распечатать / держать рядом</p>
+        <h1>Диагностика TSConfig</h1>
+        <p class="lede">Две команды для ответа на главные вопросы: «какие правила получились?» и «почему этот файл проверяется?».</p>
+      </header>
+
+      <section class="lesson-section">
+        <h2>Команды</h2>
+        <table class="reference-table">
+          <thead><tr><th>Задача</th><th>Команда</th></tr></thead>
+          <tbody>
+            <tr><td>Итог после <code>extends</code></td><td><code>pnpm exec tsc -p ПУТЬ --showConfig</code></td></tr>
+            <tr><td>Только проверка типов</td><td><code>pnpm exec tsc -p ПУТЬ --noEmit</code></td></tr>
+            <tr><td>Причины включения файлов</td><td><code>pnpm exec tsc -p ПУТЬ --noEmit --explainFiles</code></td></tr>
+          </tbody>
+        </table>
+        <p>В npm-проекте замени <code>pnpm exec tsc</code> на <code>npx tsc</code>. Вместо <code>ПУТЬ</code> укажи путь к конфигу приложения, например <code>apps/users/tsconfig.json</code>.</p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Правила extends</h2>
+        <ul>
+          <li>Базовый конфиг загружается первым.</li>
+          <li><code>compilerOptions</code> объединяются по ключам; локальное значение побеждает.</li>
+          <li><code>files</code>, <code>include</code> и <code>exclude</code> заменяются локальными массивами целиком.</li>
+          <li>Относительный путь привязан к файлу, где этот путь написан.</li>
+          <li><code>references</code> не наследуется.</li>
+        </ul>
+        <p><a href="https://www.typescriptlang.org/tsconfig/extends.html" target="_blank" rel="noreferrer">Официальное правило наследования</a></p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Не путай</h2>
+        <p><strong><code>--showConfig</code></strong> показывает конфигурацию, но не проверяет типы.</p>
+        <p><strong><code>--explainFiles</code></strong> объясняет состав программы; для проверки без генерации JS добавляй <code>--noEmit</code>.</p>
+        <p><strong>Vite</strong> транспилирует TypeScript, но не выполняет полноценную проверку типов. <a href="https://vite.dev/guide/features#typescript" target="_blank" rel="noreferrer">Официальное пояснение Vite</a>.</p>
+        <p><strong>Исключение через <code>exclude</code></strong> не делает файл недоступным для импорта: если проверяемый файл импортирует исключённый исходник, тот может вернуться в программу через граф импортов.</p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Мини-протокол для админки</h2>
+        <ol>
+          <li>Определи конфиг исходников приложения.</li>
+          <li>Сохрани результат <code>--showConfig</code>.</li>
+          <li>Выпиши <code>strict</code>, <code>strictNullChecks</code>, <code>noEmit</code>, <code>module</code>, <code>moduleResolution</code>, <code>target</code>, <code>jsx</code>, <code>include</code>, <code>exclude</code>.</li>
+          <li>При сомнениях проверь состав через <code>--explainFiles</code>.</li>
+          <li>Сравни итог с другой админкой, а не только исходные JSON-файлы.</li>
+        </ol>
+      </section>
+
+      <footer class="lesson-footer">
+        <p>Не понятен конкретный пункт вывода? Спроси меня и приложи соответствующий фрагмент конфига.</p>
+        <nav aria-label="Дополнительные материалы">
+          <a href="../lessons/0001-effective-tsconfig.html">Урок 001</a>
+          <a href="https://www.typescriptlang.org/tsconfig" target="_blank" rel="noreferrer">Полный TSConfig Reference</a>
+        </nav>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
